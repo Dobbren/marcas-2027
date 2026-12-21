@@ -1,38 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Avaliar Marcas — Avaliador de Marcas</title>
-  <meta name="description" content="Avalie marcas conhecidas e acumule saldo em Kwanzas a cada resposta.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/png" href="../assets/avaliiadordemarcas.lovable.app/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../assets/avaliiadordemarcas.lovable.app/assets/styles-Dyw1BAjL.css">
+  <style>
+    .rate-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      border-radius: 10px;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+    .rate-btn.is-selected {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 35%, transparent);
+      opacity: 1;
+    }
+    .rate-btn.is-dimmed {
+      opacity: 0.45;
+    }
+    .opt-btn {
+      min-height: 52px;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: var(--muted);
+      color: var(--foreground);
+    }
+    .opt-btn:hover {
+      background: var(--accent);
+    }
+    .opt-btn.is-selected {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: var(--shadow-soft);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+  </style>
 </head>
-<body>
-  <main class="quiz-shell">
-    <header class="quiz-header">
-      <a href="../index.html" aria-label="Início">
-        <img src="../assets/logo-avaliador.svg" alt="Avaliador Premiado" class="quiz-logo">
-      </a>
-      <a href="../saque/index.html" class="balance-pill" aria-label="Ver saldo e saque">
-        <span class="balance-label">Saldo</span>
-        <span id="balance-value" class="balance-amount tabular-nums">0 Kz</span>
-      </a>
+<body class="min-h-dvh bg-muted text-foreground">
+  <main class="min-h-dvh bg-muted px-3 py-4 sm:py-6">
+    <!-- Cabeçalho com logo e saldo -->
+    <header class="mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl bg-card px-4 py-3 shadow-sm">
+      <img
+        src="../assets/avaliiadordemarcas.lovable.app/__l5e/assets-v1/2933a2ee-49ea-4210-a997-a63e5b6fad1c/avaliador-premiado-logo.png"
+        alt="Avaliador Premiado"
+        class="h-8 w-auto object-contain"
+      >
+      <div class="rounded-full bg-primary/10 px-3.5 py-1.5 text-right">
+        <span class="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Saldo</span>
+        <span id="balance-value" class="text-sm font-black tabular-nums text-primary sm:text-base">0 Kz</span>
+      </div>
     </header>
 
-    <div class="progress-wrap">
-      <div class="progress-meta">
-        <span id="progress-label">Avaliação 1/11</span>
-        <span id="progress-max" class="progress-target">Meta: 150.000 Kz</span>
+    <!-- Barra de progresso -->
+    <div class="mx-auto mt-3 max-w-xl px-1">
+      <div class="flex justify-between text-sm font-black text-foreground">
+        <span id="progress-label">Avaliação 1/10</span>
+        <span id="progress-max" class="text-xs font-bold text-muted-foreground">Meta: 150.000 Kz</span>
       </div>
-      <div class="progress-track">
-        <div id="progress-bar" class="progress-fill" style="width: 0%;"></div>
+      <div class="mt-1 h-3 overflow-hidden rounded-full bg-secondary">
+        <div id="progress-bar" class="h-full rounded-full bg-gradient-primary transition-all duration-500" style="width: 0%;"></div>
       </div>
     </div>
 
-    <section class="quiz-card">
-      <div class="quiz-card-tag">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- Card da avaliação -->
+    <section class="mx-auto mt-4 max-w-xl space-y-6 rounded-2xl bg-card p-4 shadow-sm sm:p-6">
+      <div class="flex items-center gap-2 text-sm font-bold text-muted-foreground">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"></circle>
           <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
           <path d="M12 17h.01"></path>
@@ -40,248 +102,334 @@
         <span>Perguntas</span>
       </div>
 
-      <div class="product-stage">
-        <img id="product-image" src="../assets/products/voss-water.jpg" alt="VOSS Água Mineral Sparkling VOSS" class="product-img">
+      <div class="overflow-hidden rounded-xl bg-muted/30">
+        <img id="product-image" src="" alt="" class="mx-auto h-56 w-full max-w-md object-contain sm:h-64">
       </div>
 
-      <div class="product-meta">
-        <div id="product-brand" class="product-brand">VOSS · Bebidas</div>
-        <div id="product-name" class="product-name">Água Mineral Sparkling VOSS</div>
+      <div class="text-center">
+        <div id="product-brand" class="text-xs font-bold uppercase tracking-wider text-muted-foreground"></div>
+        <div id="product-name" class="mt-0.5 text-lg font-black text-foreground"></div>
       </div>
 
-      <div class="questions-stack">
+      <div class="space-y-5">
+        <!-- Pergunta 1: Nota -->
         <div>
-          <h2 class="question-title">Qual é a sua avaliação geral sobre este produto?</h2>
-          <div id="rating-group" class="rating-grid">
-            <button type="button" class="rate-btn bg-rate-1" data-value="1" data-label="Muito fraco" title="Muito fraco" aria-label="Muito fraco">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M16 16s-1.5-2-4-2-4 2-4 2"></path>
-                <path d="M7.5 8 10 9"></path>
-                <path d="m14 9 2.5-1"></path>
-                <path d="M9 10h.01"></path>
-                <path d="M15 10h.01"></path>
-              </svg>
-            </button>
-            <button type="button" class="rate-btn bg-rate-2" data-value="2" data-label="Fraco" title="Fraco" aria-label="Fraco">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M16 16s-1.5-2-4-2-4 2-4 2"></path>
-                <line x1="9" x2="9.01" y1="9" y2="9"></line>
-                <line x1="15" x2="15.01" y1="9" y2="9"></line>
-              </svg>
-            </button>
-            <button type="button" class="rate-btn bg-rate-3" data-value="3" data-label="Razoável" title="Razoável" aria-label="Razoável">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="8" x2="16" y1="15" y2="15"></line>
-                <line x1="9" x2="9.01" y1="9" y2="9"></line>
-                <line x1="15" x2="15.01" y1="9" y2="9"></line>
-              </svg>
-            </button>
-            <button type="button" class="rate-btn bg-rate-4" data-value="4" data-label="Bom" title="Bom" aria-label="Bom">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-                <line x1="9" x2="9.01" y1="9" y2="9"></line>
-                <line x1="15" x2="15.01" y1="9" y2="9"></line>
-              </svg>
-            </button>
-            <button type="button" class="rate-btn bg-rate-5" data-value="5" data-label="Excelente" title="Excelente" aria-label="Excelente">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z"></path>
-                <line x1="9" x2="9.01" y1="9" y2="9"></line>
-                <line x1="15" x2="15.01" y1="9" y2="9"></line>
-              </svg>
-            </button>
-          </div>
-          <p id="rating-text" class="rating-caption"></p>
+          <h2 class="mb-3 text-center text-base font-bold leading-snug text-muted-foreground sm:text-lg">
+            Qual é a sua avaliação geral sobre este produto?
+          </h2>
+          <div id="rating-group" class="grid grid-cols-5 gap-2"></div>
+          <p id="rating-text" class="mt-2 min-h-5 text-center text-sm font-bold text-primary"></p>
         </div>
 
+        <!-- Pergunta 2: Preferência -->
         <div>
-          <h2 id="pref-label" class="question-title">O que mais chama a sua atenção nesta garrafa VOSS?</h2>
-          <div id="pref-group" class="options-grid"></div>
+          <h2 id="pref-label" class="mb-3 text-center text-base font-bold leading-snug text-muted-foreground sm:text-lg"></h2>
+          <div id="pref-group" class="grid grid-cols-2 gap-3"></div>
         </div>
 
+        <!-- Pergunta 3: Recomendação -->
         <div>
-          <h2 class="question-title">Você recomendaria esta marca a um amigo ou familiar?</h2>
-          <div id="rec-group" class="options-grid">
-            <button type="button" class="opt-btn" data-value="Sim, recomendo">Sim, recomendo</button>
-            <button type="button" class="opt-btn" data-value="Não recomendo">Não recomendo</button>
-          </div>
+          <h2 class="mb-3 text-center text-base font-bold leading-snug text-muted-foreground sm:text-lg">
+            Você recomendaria esta marca a um amigo ou familiar?
+          </h2>
+          <div id="rec-group" class="grid grid-cols-2 gap-3"></div>
         </div>
       </div>
 
       <div>
-        <button id="submit-btn" type="button" disabled class="submit-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button
+          id="submit-btn"
+          type="button"
+          disabled
+          class="flex h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-lg bg-primary text-lg font-bold text-primary-foreground shadow-soft transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
             <path d="m21.854 2.147-10.94 10.939"></path>
           </svg>
           <span>Enviar respostas</span>
         </button>
-        <p id="helper-text" class="helper-text">
+        <p id="helper-text" class="mt-2 text-center text-xs text-muted-foreground">
           Responda a todas as perguntas para enviar.
         </p>
       </div>
     </section>
   </main>
 
-  <!-- Reward Modal -->
-  <div id="reward-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reward-title">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:center;margin-bottom:0.75rem;color:var(--teal);">
-        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="currentColor" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
-          <path d="m9 12 2 2 4-4"></path>
-        </svg>
-      </div>
-      <h2 id="reward-title" style="font-size:1.5rem;font-weight:900;color:var(--foreground);">Parabéns!</h2>
-      <p style="margin-top:0.25rem;font-size:0.9375rem;color:var(--muted-foreground);">Você ganhou</p>
-      <p id="reward-earned" class="tabular-nums" style="margin-top:0.5rem;font-size:2rem;font-weight:900;color:var(--primary);">+5.000 Kz</p>
+  <!-- Modal de recompensa -->
+  <div id="reward-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-sm rounded-3xl bg-card p-6 text-center shadow-soft">
+      <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-20 w-20 text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
+        <path d="m9 12 2 2 4-4"></path>
+      </svg>
+      <h2 id="modal-title" class="mt-3 text-2xl font-black text-foreground">Parabéns!</h2>
+      <p class="mt-1 text-lg font-bold text-muted-foreground">Você ganhou</p>
+      <p id="modal-reward" class="mt-1 text-4xl font-black tracking-tight text-teal">+5.000 Kz</p>
     </div>
   </div>
 
-  <script src="../js/app.js"></script>
   <script>
     (function () {
-      const brands = AvaliadorApp.BRANDS;
-      const state = AvaliadorApp.getState();
+      var SURVEYS = [
+        {
+          brand: "VOSS",
+          category: "Bebidas",
+          product: "Água Mineral Sparkling VOSS",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/voss-water.jpg",
+          prefLabel: "O que mais chama a sua atenção nesta garrafa VOSS?",
+          prefOptions: ["Design minimalista", "Qualidade e pureza"],
+          reward: 5000
+        },
+        {
+          brand: "Loro Piana",
+          category: "Calçado",
+          product: "Mocassim Summer Walk",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/loro-piana-summer-walk.jpg",
+          prefLabel: "O que acha do estilo e acabamento deste calçado?",
+          prefOptions: ["Elegante e confortável", "Prefiro modelo desportivo"],
+          reward: 6500
+        },
+        {
+          brand: "Zara",
+          category: "Moda",
+          product: "Bolsa Zara",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/bolsa-zara.jpg",
+          prefLabel: "Qual cor desta Bolsa Zara mais lhe agrada?",
+          prefOptions: ["Caramelo ou Preto", "Bege claro"],
+          reward: 8000
+        },
+        {
+          brand: "Multicaixa",
+          category: "Pagamentos",
+          product: "Multicaixa Express",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/express.png",
+          prefLabel: "O que achas do Express?",
+          prefOptions: ["Rápido e prático", "Precisa melhorar"],
+          reward: 10000
+        },
+        {
+          brand: "Unitel",
+          category: "Pagamentos",
+          product: "Unitel Money",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/unitel-money.png",
+          prefLabel: "O que achas do Unitel Money?",
+          prefOptions: ["Fácil de usar", "Pode melhorar"],
+          reward: 12000
+        },
+        {
+          brand: "Fly Podcast",
+          category: "Entretenimento",
+          product: "Fly Podcast",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/fly-podcast.jpg",
+          prefLabel: "O que achas do Fly podcast?",
+          prefOptions: ["Excelente conteúdo", "Assisto às vezes"],
+          reward: 14000
+        },
+        {
+          brand: "Apple",
+          category: "Smartphones",
+          product: "iPhone Pro",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/iphone.jpg",
+          prefLabel: "O que achas do novo iPhone?",
+          prefOptions: ["Design incrível", "Prefiro outro modelo"],
+          reward: 15000
+        },
+        {
+          brand: "Galaxia",
+          category: "Calçado",
+          product: "Ténis Galaxia GLX",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/galaxia-tenis.jpg",
+          prefLabel: "O que achas dos ténis Galaxia?",
+          prefOptions: ["Muito estilosos", "Prefiro outro estilo"],
+          reward: 17000
+        },
+        {
+          brand: "JBL",
+          category: "Áudio",
+          product: "Coluna JBL Bluetooth",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/jbl-speaker.png",
+          prefLabel: "O que achas da qualidade da JBL?",
+          prefOptions: ["Som potente", "Uso pouco"],
+          reward: 18500
+        },
+        {
+          brand: "TikTok",
+          category: "Redes Sociais",
+          product: "TikTok",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/tiktok.png",
+          prefLabel: "O que achas do TikTok?",
+          prefOptions: ["Uso todos os dias", "Uso às vezes"],
+          reward: 20000
+        },
+        {
+          brand: "Casa das Estrelas",
+          category: "Entretenimento",
+          product: "Casa das Estrelas Reality Show",
+          image: "../assets/avaliiadordemarcas.lovable.app/assets/products/casa-das-estrelas.jpg",
+          prefLabel: "O que achas do Reality Show Casa das Estrelas?",
+          prefOptions: ["Acompanho sempre", "Vejo de vez em quando"],
+          reward: 24000
+        }
+      ];
 
-      if (state.completedIds.length >= brands.length) {
-        window.location.replace("../parabens/index.html");
-        return;
+      var RATING_OPTIONS = ["Muito fraco", "Fraco", "Razoável", "Bom", "Excelente"];
+      var RATING_CLASSES = ["bg-rate-1", "bg-rate-2", "bg-rate-3", "bg-rate-4", "bg-rate-5"];
+      var RATING_SVGS = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><path d="M7.5 8 10 9"/><path d="m14 9 2.5-1"/><path d="M9 10h.01"/><path d="M15 10h.01"/></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" x2="16" y1="15" y2="15"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>'
+      ];
+
+      var state = {
+        index: 0,
+        balance: 0,
+        rating: null,
+        preference: null,
+        recommend: null,
+        locked: false
+      };
+
+      var elBalance = document.getElementById("balance-value");
+      var elProgressLabel = document.getElementById("progress-label");
+      var elProgressBar = document.getElementById("progress-bar");
+      var elImg = document.getElementById("product-image");
+      var elBrand = document.getElementById("product-brand");
+      var elName = document.getElementById("product-name");
+      var elRatingGroup = document.getElementById("rating-group");
+      var elRatingText = document.getElementById("rating-text");
+      var elPrefLabel = document.getElementById("pref-label");
+      var elPrefGroup = document.getElementById("pref-group");
+      var elRecGroup = document.getElementById("rec-group");
+      var elSubmitBtn = document.getElementById("submit-btn");
+      var elHelperText = document.getElementById("helper-text");
+      var elModal = document.getElementById("reward-modal");
+      var elModalReward = document.getElementById("modal-reward");
+
+      function formatKz(val) {
+        return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(val).replace(/,/g, ".") + " Kz";
       }
-
-      let currentIndex = state.completedIds.length;
-      let selectedRating = null;
-      let selectedPref = null;
-      let selectedRec = null;
-
-      const balanceValueEl = document.getElementById("balance-value");
-      const progressLabelEl = document.getElementById("progress-label");
-      const progressBarEl = document.getElementById("progress-bar");
-      const productImageEl = document.getElementById("product-image");
-      const productBrandEl = document.getElementById("product-brand");
-      const productNameEl = document.getElementById("product-name");
-      const prefLabelEl = document.getElementById("pref-label");
-      const prefGroupEl = document.getElementById("pref-group");
-      const ratingButtons = Array.from(document.querySelectorAll("#rating-group .rate-btn"));
-      const ratingTextEl = document.getElementById("rating-text");
-      const recButtons = Array.from(document.querySelectorAll("#rec-group .opt-btn"));
-      const submitBtn = document.getElementById("submit-btn");
-      const helperTextEl = document.getElementById("helper-text");
-      const rewardModal = document.getElementById("reward-modal");
-      const rewardEarnedEl = document.getElementById("reward-earned");
 
       function updateSubmitState() {
-        const ready = Boolean(selectedRating && selectedPref && selectedRec);
-        submitBtn.disabled = !ready;
-        helperTextEl.style.display = ready ? "none" : "block";
+        var ready = Boolean(state.rating && state.preference && state.recommend) && !state.locked;
+        elSubmitBtn.disabled = !ready;
+        elHelperText.style.display = ready ? "none" : "block";
       }
 
-      function renderItem() {
-        const item = brands[currentIndex];
-        selectedRating = null;
-        selectedPref = null;
-        selectedRec = null;
+      function renderSurvey() {
+        var item = SURVEYS[state.index];
+        state.rating = null;
+        state.preference = null;
+        state.recommend = null;
+        state.locked = false;
 
-        balanceValueEl.textContent = AvaliadorApp.formatKz(state.balance);
-        progressLabelEl.textContent = "Avaliação " + (currentIndex + 1) + "/" + brands.length;
-        progressBarEl.style.width = Math.round((currentIndex / brands.length) * 100) + "%";
+        elBalance.textContent = formatKz(state.balance);
+        elProgressLabel.textContent = "Avaliação " + (state.index + 1) + "/" + SURVEYS.length;
+        elProgressBar.style.width = ((state.index / SURVEYS.length) * 100) + "%";
 
-        productImageEl.src = item.image;
-        productImageEl.alt = item.brand + " " + item.name;
-        productBrandEl.textContent = item.brand + " · " + item.category;
-        productNameEl.textContent = item.name;
-        prefLabelEl.textContent = item.question;
+        elImg.src = item.image;
+        elImg.alt = item.brand + " " + item.product;
+        elBrand.textContent = item.brand + " · " + item.category;
+        elName.textContent = item.product;
 
-        ratingButtons.forEach(function (btn) {
-          btn.classList.remove("is-selected", "is-dimmed");
-        });
-        ratingTextEl.textContent = "";
-
-        prefGroupEl.innerHTML = "";
-        item.options.forEach(function (optLabel) {
-          const btn = document.createElement("button");
+        elRatingText.textContent = "";
+        elRatingGroup.innerHTML = "";
+        RATING_OPTIONS.forEach(function (label, idx) {
+          var btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "opt-btn";
-          btn.textContent = optLabel;
+          btn.className = "rate-btn " + RATING_CLASSES[idx];
+          btn.title = label;
+          btn.setAttribute("aria-label", label);
+          btn.innerHTML = RATING_SVGS[idx];
           btn.addEventListener("click", function () {
-            selectedPref = optLabel;
-            Array.from(prefGroupEl.children).forEach(function (sibling) {
-              sibling.classList.toggle("is-selected", sibling === btn);
+            if (state.locked) return;
+            state.rating = idx + 1;
+            elRatingText.textContent = label;
+            Array.prototype.forEach.call(elRatingGroup.children, function (child, cIdx) {
+              child.classList.toggle("is-selected", cIdx === idx);
+              child.classList.toggle("is-dimmed", cIdx !== idx);
             });
             updateSubmitState();
           });
-          prefGroupEl.appendChild(btn);
+          elRatingGroup.appendChild(btn);
         });
 
-        recButtons.forEach(function (btn) {
-          btn.classList.remove("is-selected");
+        elPrefLabel.textContent = item.prefLabel;
+        elPrefGroup.innerHTML = "";
+        item.prefOptions.forEach(function (opt) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", function () {
+            if (state.locked) return;
+            state.preference = opt;
+            Array.prototype.forEach.call(elPrefGroup.children, function (child) {
+              child.classList.toggle("is-selected", child.textContent === opt);
+            });
+            updateSubmitState();
+          });
+          elPrefGroup.appendChild(btn);
+        });
+
+        elRecGroup.innerHTML = "";
+        ["Sim, recomendo", "Não recomendo"].forEach(function (opt) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", function () {
+            if (state.locked) return;
+            state.recommend = opt;
+            Array.prototype.forEach.call(elRecGroup.children, function (child) {
+              child.classList.toggle("is-selected", child.textContent === opt);
+            });
+            updateSubmitState();
+          });
+          elRecGroup.appendChild(btn);
         });
 
         updateSubmitState();
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      ratingButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          selectedRating = Number(btn.getAttribute("data-value"));
-          ratingTextEl.textContent = btn.getAttribute("data-label") || "";
-          ratingButtons.forEach(function (other) {
-            const isActive = other === btn;
-            other.classList.toggle("is-selected", isActive);
-            other.classList.toggle("is-dimmed", !isActive);
-          });
-          updateSubmitState();
-        });
-      });
+      elSubmitBtn.addEventListener("click", function () {
+        if (state.locked || !state.rating || !state.preference || !state.recommend) return;
+        state.locked = true;
+        updateSubmitState();
 
-      recButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          selectedRec = btn.getAttribute("data-value");
-          recButtons.forEach(function (other) {
-            other.classList.toggle("is-selected", other === btn);
-          });
-          updateSubmitState();
-        });
-      });
+        var item = SURVEYS[state.index];
+        state.balance += item.reward;
+        elBalance.textContent = formatKz(state.balance);
+        elProgressBar.style.width = (((state.index + 1) / SURVEYS.length) * 100) + "%";
 
-      submitBtn.addEventListener("click", function () {
-        if (!selectedRating || !selectedPref || !selectedRec) return;
-        const item = brands[currentIndex];
-        submitBtn.disabled = true;
-
-        if (!state.completedIds.includes(item.id)) {
-          state.completedIds.push(item.id);
-          state.balance += item.reward;
-          state.responses[item.id] = {
-            rating: selectedRating,
-            preference: selectedPref,
-            recommend: selectedRec
-          };
-          AvaliadorApp.saveState(state);
-        }
-
-        balanceValueEl.textContent = AvaliadorApp.formatKz(state.balance);
-        progressBarEl.style.width = Math.round((state.completedIds.length / brands.length) * 100) + "%";
-        rewardEarnedEl.textContent = "+" + AvaliadorApp.formatKz(item.reward);
-        rewardModal.classList.add("is-open");
+        elModalReward.textContent = "+" + formatKz(item.reward);
+        elModal.classList.add("is-open");
 
         window.setTimeout(function () {
-          rewardModal.classList.remove("is-open");
-          if (state.completedIds.length >= brands.length) {
-            window.location.href = "../parabens/index.html";
-          } else {
-            currentIndex = state.completedIds.length;
-            renderItem();
+          elModal.classList.remove("is-open");
+          if (state.index + 1 >= SURVEYS.length) {
+            try {
+              localStorage.setItem("avaliador_saldo_kz", String(state.balance));
+              var cad = JSON.parse(localStorage.getItem("avaliador_cadastro") || "null");
+              localStorage.setItem("avaliador_fatura", JSON.stringify({
+                method: (cad && cad.method) ? cad.method : "express",
+                amountKz: state.balance,
+                holder: (cad && (cad.holder || cad.name)) ? (cad.holder || cad.name) : "Avaliador de Marcas",
+                destination: (cad && (cad.destination || cad.phone)) ? (cad.destination || cad.phone) : "900 000 000"
+              }));
+            } catch (e) {}
+            window.location.href = "../fatura/index.html";
+            return;
           }
-        }, 1200);
+          state.index += 1;
+          renderSurvey();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 2200);
       });
 
-      renderItem();
+      renderSurvey();
     })();
   </script>
 </body>

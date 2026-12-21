@@ -1,18 +1,42 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Saque — Avaliador de Marcas</title>
-  <meta name="description" content="Consulte o seu saldo acumulado e acompanhe o progresso das avaliações.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/png" href="../assets/avaliiadordemarcas.lovable.app/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../assets/avaliiadordemarcas.lovable.app/assets/styles-Dyw1BAjL.css">
+  <style>
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spin-icon {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
 </head>
-<body>
-  <main class="saque-main">
-    <section class="saque-section">
-      <h1 class="saque-heading">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+<body class="min-h-dvh bg-background text-foreground">
+  <main class="min-h-screen px-3 py-3">
+    <section class="mx-auto max-w-xl space-y-3 pb-6">
+      <h1 class="flex min-h-8 items-center justify-center gap-2 text-center text-base font-black text-foreground">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0 text-primary">
           <path d="M5.8 11.3 2 22l10.7-3.79"></path>
           <path d="M4 3h.01"></path>
           <path d="M22 8h.01"></path>
@@ -23,102 +47,108 @@
           <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"></path>
           <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path>
         </svg>
-        <span id="heading-text">AVALIAÇÕES DE MARCAS</span>
+        <span id="heading-text">TODAS AS MARCAS AVALIADAS!</span>
       </h1>
 
-      <div class="saque-balance-card">
-        <p id="saldo-label" style="font-size:0.75rem;font-weight:900;">SALDO</p>
-        <p id="saldo-value" class="saque-amount tabular-nums">0 Kz</p>
-        <p id="saldo-desc" class="saque-desc">Você avaliou 0 de 11 marcas.</p>
+      <div class="rounded-2xl bg-gradient-primary px-5 py-5 text-center text-primary-foreground shadow-soft">
+        <p id="saldo-label" class="text-xs font-black">SALDO FINAL</p>
+        <p id="saldo-value" class="mt-1 text-3xl font-black tabular-nums sm:text-4xl">150.000 Kz</p>
+        <p id="saldo-desc" class="mb-4 mt-3 text-xs">Você avaliou todas as 11 marcas.</p>
 
-        <a id="btn-continuar" href="../avaliar/index.html" class="btn-secondary-xl">
+        <button
+          id="btn-levantar"
+          type="button"
+          class="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-secondary font-black text-secondary-foreground shadow-sm transition-transform active:scale-[0.99]"
+        >
+          LEVANTAR SALDO
+        </button>
+
+        <a
+          id="btn-continuar"
+          href="../avaliar/index.html"
+          class="hidden h-12 w-full items-center justify-center rounded-xl bg-secondary font-black text-secondary-foreground shadow-sm"
+        >
           CONTINUAR AVALIAÇÕES
         </a>
-
-        <button id="btn-withdraw" type="button" class="btn-secondary-xl hidden">
-          REALIZAR SAQUE
-        </button>
       </div>
 
-      <p id="summary-text" class="saque-summary-card">
-        0 de 11 marcas avaliadas. Saldo total: 0 Kz
+      <p id="summary-text" class="rounded-xl bg-card px-4 py-3 text-center text-xs font-bold text-foreground">
+        Todas as marcas avaliadas! Saldo total: 150.000 Kz
       </p>
-
-      <div style="display:flex;justify-content:center;gap:1rem;padding-top:0.5rem;">
-        <a href="../video/index.html" style="font-size:0.8125rem;font-weight:700;color:var(--primary);text-decoration:underline;">
-          Ver tutorial em vídeo
-        </a>
-        <button id="btn-reset" type="button" style="border:none;background:none;font-size:0.8125rem;font-weight:700;color:var(--muted-foreground);cursor:pointer;text-decoration:underline;">
-          Reiniciar avaliações
-        </button>
-      </div>
     </section>
   </main>
 
-  <!-- Withdrawal Summary Modal -->
-  <div id="withdraw-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="withdraw-title">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:center;margin-bottom:0.75rem;color:var(--primary);">
-        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="m9 12 2 2 4-4"></path>
-        </svg>
-      </div>
-      <h2 id="withdraw-title" style="font-size:1.25rem;font-weight:900;">Resumo do Levantamento</h2>
-      <p id="withdraw-details" style="margin-top:0.75rem;font-size:0.875rem;color:var(--muted-foreground);line-height:1.5;"></p>
-      <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:0.5rem;">
-        <a href="../video/index.html" class="btn-primary-rect">ASSISTIR PASSO A PASSO</a>
-        <button id="btn-close-modal" type="button" class="btn-ghost">Fechar</button>
-      </div>
+  <!-- Modal Gerando fatura -->
+  <div id="invoice-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="w-full max-w-xs rounded-lg bg-card p-6 text-center shadow-soft">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spin-icon mx-auto h-12 w-12 text-primary">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+      </svg>
+      <h2 class="mt-3 text-xl font-black text-foreground">Gerando fatura</h2>
+      <p class="sr-only">A preparar os dados do pedido de saque.</p>
     </div>
   </div>
 
-  <script src="../js/app.js"></script>
   <script>
     (function () {
-      const state = AvaliadorApp.getState();
-      const totalBrands = AvaliadorApp.BRANDS.length;
-      const doneCount = state.completedIds.length;
-      const formattedBalance = AvaliadorApp.formatKz(state.balance);
-
-      const saldoValueEl = document.getElementById("saldo-value");
-      const saldoDescEl = document.getElementById("saldo-desc");
-      const summaryTextEl = document.getElementById("summary-text");
-      const btnContinuar = document.getElementById("btn-continuar");
-      const btnWithdraw = document.getElementById("btn-withdraw");
-      const btnReset = document.getElementById("btn-reset");
-      const withdrawModal = document.getElementById("withdraw-modal");
-      const withdrawDetails = document.getElementById("withdraw-details");
-      const btnCloseModal = document.getElementById("btn-close-modal");
-
-      saldoValueEl.textContent = formattedBalance;
-      saldoDescEl.textContent = "Você avaliou " + doneCount + " de " + totalBrands + " marcas.";
-      summaryTextEl.textContent = doneCount + " de " + totalBrands + " marcas avaliadas. Saldo total: " + formattedBalance;
-
-      if (doneCount >= totalBrands) {
-        btnContinuar.classList.add("hidden");
-        btnWithdraw.classList.remove("hidden");
+      function formatKz(val) {
+        return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(val).replace(/,/g, ".") + " Kz";
       }
 
-      btnWithdraw.addEventListener("click", function () {
-        const methodLabel = state.user.method === "iban" ? "IBAN" : "Multicaixa Express";
-        const holder = state.user.holder || state.user.name || "Titular não definido";
-        const dest = state.user.destination || state.user.phone || "Não informado";
-        withdrawDetails.innerHTML =
-          "Saldo disponível: <strong>" + formattedBalance + "</strong><br>" +
-          "Método: <strong>" + methodLabel + "</strong><br>" +
-          "Titular: <strong>" + holder + "</strong><br>" +
-          "Destino: <strong>" + dest + "</strong>";
-        withdrawModal.classList.add("is-open");
-      });
+      var saldo = 0;
+      try {
+        saldo = Number(localStorage.getItem("avaliador_saldo_kz") || "0");
+      } catch (e) {}
 
-      btnCloseModal.addEventListener("click", function () {
-        withdrawModal.classList.remove("is-open");
-      });
+      var elHeading = document.getElementById("heading-text");
+      var elSaldoLabel = document.getElementById("saldo-label");
+      var elSaldoVal = document.getElementById("saldo-value");
+      var elSaldoDesc = document.getElementById("saldo-desc");
+      var elSummary = document.getElementById("summary-text");
+      var btnLevantar = document.getElementById("btn-levantar");
+      var btnContinuar = document.getElementById("btn-continuar");
+      var modal = document.getElementById("invoice-modal");
 
-      btnReset.addEventListener("click", function () {
-        AvaliadorApp.resetState();
-        window.location.href = "../avaliar/index.html";
+      if (saldo > 0) {
+        var fmt = formatKz(saldo);
+        elHeading.textContent = "TODAS AS MARCAS AVALIADAS!";
+        elSaldoLabel.textContent = "SALDO FINAL";
+        elSaldoVal.textContent = fmt;
+        elSaldoDesc.textContent = "Você avaliou todas as 11 marcas.";
+        elSummary.textContent = "Todas as marcas avaliadas! Saldo total: " + fmt;
+        btnLevantar.style.display = "inline-flex";
+        btnContinuar.style.display = "none";
+      } else {
+        elHeading.textContent = "AVALIAÇÕES DE MARCAS";
+        elSaldoLabel.textContent = "SALDO";
+        elSaldoVal.textContent = "0 Kz";
+        elSaldoDesc.textContent = "Você avaliou 0 de 11 marcas.";
+        elSummary.textContent = "0 de 11 marcas avaliadas. Saldo total: 0 Kz";
+        btnLevantar.style.display = "none";
+        btnContinuar.style.display = "inline-flex";
+      }
+
+      btnLevantar.addEventListener("click", function () {
+        var cad = null;
+        try { cad = JSON.parse(localStorage.getItem("avaliador_cadastro") || "null"); } catch (e) {}
+
+        var fatura = {
+          method: (cad && cad.method) ? cad.method : "express",
+          amountKz: saldo,
+          holder: (cad && (cad.holder || cad.name)) ? (cad.holder || cad.name) : "Avaliador de Marcas",
+          destination: (cad && (cad.destination || cad.phone)) ? (cad.destination || cad.phone) : "900 000 000"
+        };
+        try {
+          localStorage.setItem("avaliador_fatura", JSON.stringify(fatura));
+        } catch (e) {}
+
+        btnLevantar.disabled = true;
+        btnLevantar.textContent = "GERANDO FATURA…";
+        modal.classList.add("is-open");
+
+        window.setTimeout(function () {
+          window.location.href = "../fatura/index.html";
+        }, 900);
       });
     })();
   </script>

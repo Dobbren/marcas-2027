@@ -1,33 +1,82 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cadastro — Avaliador de Marcas</title>
-  <meta name="description" content="Cadastre os seus dados e escolha o método de retirada para começar a avaliar marcas.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/png" href="../assets/avaliiadordemarcas.lovable.app/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../assets/avaliiadordemarcas.lovable.app/assets/styles-Dyw1BAjL.css">
+  <style>
+    .method-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 64px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .method-btn.is-active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 25%, transparent);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .err-msg {
+      display: none;
+      border-radius: 10px;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .err-msg.is-show {
+      display: block;
+    }
+  </style>
 </head>
-<body>
-  <main class="page-shell">
-    <header class="container-xl brand-header">
-      <a href="../index.html" aria-label="Voltar ao início">
-        <img alt="Avaliador Premiado" class="brand-logo-sm" src="../assets/logo-avaliador.svg">
+<body class="min-h-dvh bg-muted text-foreground">
+  <main class="min-h-dvh bg-muted px-5 py-6">
+    <header class="mx-auto flex w-full max-w-xl items-center justify-between gap-3 px-1">
+      <a href="../index.html" class="min-w-0">
+        <img
+          alt="Avaliador Premiado"
+          class="h-10 w-auto max-w-full object-contain sm:h-12"
+          src="../assets/avaliiadordemarcas.lovable.app/__l5e/assets-v1/2933a2ee-49ea-4210-a997-a63e5b6fad1c/avaliador-premiado-logo.png"
+        >
       </a>
     </header>
 
-    <section class="container-xl form-section">
-      <h1 id="page-title" class="page-title">Cadastre os seus dados</h1>
-      <div class="title-divider"></div>
+    <section class="mx-auto mt-8 max-w-xl">
+      <h1 id="page-title" class="text-center text-2xl font-black">Cadastre os seus dados</h1>
+      <div class="mx-auto mb-6 mt-3 h-1 w-12 rounded-full bg-primary"></div>
 
-      <div id="error-box" class="err-msg" role="alert"></div>
+      <div id="error-box" class="err-msg mb-4" role="alert"></div>
 
-      <!-- Step 1: Contact Data -->
-      <form id="form-contact" class="form-stack" novalidate>
-        <div class="field-group">
-          <label for="registration-name" class="field-label">NOME</label>
-          <div class="input-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="input-icon" aria-hidden="true">
+      <!-- Etapa 1: Dados de contacto -->
+      <form id="form-contact" class="space-y-5" novalidate>
+        <div class="space-y-2">
+          <label for="registration-name" class="text-xs font-black">NOME</label>
+          <div class="relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute left-3 top-4 h-4 w-4 text-muted-foreground">
               <circle cx="12" cy="8" r="5"></circle>
               <path d="M20 21a8 8 0 0 0-16 0"></path>
             </svg>
@@ -38,15 +87,15 @@
               autocomplete="name"
               maxlength="100"
               placeholder="Seu nome"
-              class="text-input has-icon"
+              class="flex h-12 w-full rounded-md border border-input bg-card pl-10 pr-3 py-1 text-base shadow-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
           </div>
         </div>
 
-        <div class="field-group">
-          <label for="registration-phone" class="field-label">NÚMERO DE TELEFONE</label>
-          <div class="input-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="input-icon" aria-hidden="true">
+        <div class="space-y-2">
+          <label for="registration-phone" class="text-xs font-black">NÚMERO DE TELEFONE</label>
+          <div class="relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute left-3 top-4 h-4 w-4 text-muted-foreground">
               <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
               <path d="M12 18h.01"></path>
             </svg>
@@ -57,24 +106,42 @@
               autocomplete="tel"
               maxlength="30"
               placeholder="900 000 000"
-              class="text-input has-icon"
+              class="flex h-12 w-full rounded-md border border-input bg-card pl-10 pr-3 py-1 text-base shadow-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
           </div>
         </div>
 
-        <button type="submit" class="btn-primary-rect">
+        <button
+          type="submit"
+          class="flex h-12 w-full cursor-pointer items-center justify-center rounded-md bg-gradient-primary text-base font-black text-primary-foreground shadow-sm transition-transform active:scale-[0.99]"
+        >
           CONTINUAR
         </button>
       </form>
 
-      <!-- Step 2: Withdrawal Method -->
+      <!-- Etapa 2: Método de retirada -->
       <div id="step-method" class="hidden">
-        <div role="group" aria-label="Método de retirada" class="method-grid">
-          <button id="btn-express" type="button" aria-label="Multicaixa Express" class="method-btn method-btn-express is-active">
-            EXPRESS
+        <div role="group" aria-label="Método de retirada" class="grid grid-cols-2 gap-3">
+          <button
+            id="btn-express"
+            type="button"
+            aria-label="Multicaixa Express"
+            class="method-btn is-active overflow-hidden bg-express-brand p-0"
+          >
+            <img
+              src="../assets/avaliiadordemarcas.lovable.app/__l5e/assets-v1/bf2102fe-db15-4c3d-b1fe-191bb674bc52/multicaixa-express.png"
+              alt="Multicaixa Express"
+              class="h-full w-full object-contain"
+              onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;color:#fff;font-size:14px;&quot;>EXPRESS</span>'"
+            >
           </button>
-          <button id="btn-iban" type="button" class="method-btn method-btn-iban">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+          <button
+            id="btn-iban"
+            type="button"
+            class="method-btn flex-col gap-1 bg-card text-xs font-bold text-muted-foreground"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
               <rect width="20" height="14" x="2" y="5" rx="2"></rect>
               <line x1="2" x2="22" y1="10" y2="10"></line>
             </svg>
@@ -82,37 +149,43 @@
           </button>
         </div>
 
-        <form id="form-method" class="form-stack" style="margin-top: 1.25rem;" novalidate>
-          <div class="field-group">
-            <label for="registration-holder" class="field-label">NOME DO TITULAR</label>
+        <form id="form-method" class="mt-5 space-y-5" novalidate>
+          <div class="space-y-2">
+            <label for="registration-holder" class="text-xs font-black">NOME DO TITULAR</label>
             <input
               id="registration-holder"
               type="text"
               required
               autocomplete="name"
               maxlength="100"
-              placeholder="Nome completo do titular"
-              class="text-input"
+              class="flex h-12 w-full rounded-md border border-input bg-card px-3 py-1 text-base shadow-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
           </div>
 
-          <div class="field-group">
-            <label id="dest-label" for="registration-destination" class="field-label">NÚMERO MULTICAIXA EXPRESS</label>
+          <div class="space-y-2">
+            <label id="dest-label" for="registration-destination" class="text-xs font-black">NÚMERO MULTICAIXA EXPRESS</label>
             <input
               id="registration-destination"
               type="tel"
               required
               maxlength="40"
               placeholder="900 000 000"
-              class="text-input"
+              class="flex h-12 w-full rounded-md border border-input bg-card px-3 py-1 text-base shadow-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
           </div>
 
-          <button type="submit" class="btn-primary-rect">
+          <button
+            type="submit"
+            class="flex h-12 w-full cursor-pointer items-center justify-center rounded-md bg-gradient-primary text-base font-black text-primary-foreground shadow-sm transition-transform active:scale-[0.99]"
+          >
             CONTINUAR
           </button>
 
-          <button id="btn-back" type="button" class="btn-ghost">
+          <button
+            id="btn-back"
+            type="button"
+            class="flex h-10 w-full cursor-pointer items-center justify-center rounded-md text-sm font-bold text-muted-foreground hover:bg-accent"
+          >
             Editar dados
           </button>
         </form>
@@ -120,159 +193,122 @@
     </section>
   </main>
 
-  <!-- Success Modal -->
-  <div id="success-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="success-title">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:center;margin-bottom:1rem;color:var(--primary);">
-        <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="currentColor" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
-          <path d="m9 12 2 2 4-4"></path>
-        </svg>
-      </div>
-      <h2 id="success-title" style="font-size:1.25rem;font-weight:900;line-height:1.3;">
-        Os seus dados foram cadastrados com sucesso
-      </h2>
-      <p style="margin-top:0.5rem;font-size:0.9375rem;color:var(--muted-foreground);">
-        A começar as avaliações…
-      </p>
+  <!-- Modal de sucesso -->
+  <div id="success-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="w-full max-w-sm rounded-lg bg-card p-6 text-center shadow-soft">
+      <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-16 w-16 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
+        <path d="m9 12 2 2 4-4"></path>
+      </svg>
+      <h2 class="mt-3 text-xl font-black text-foreground">Os seus dados foram cadastrados com sucesso</h2>
+      <p class="mt-1 text-sm text-muted-foreground">A começar as avaliações…</p>
     </div>
   </div>
 
-  <script src="../js/app.js"></script>
   <script>
     (function () {
-      const state = AvaliadorApp.getState();
-      const pageTitle = document.getElementById("page-title");
-      const errorBox = document.getElementById("error-box");
-      const formContact = document.getElementById("form-contact");
-      const stepMethod = document.getElementById("step-method");
-      const formMethod = document.getElementById("form-method");
-      const nameInput = document.getElementById("registration-name");
-      const phoneInput = document.getElementById("registration-phone");
-      const holderInput = document.getElementById("registration-holder");
-      const destInput = document.getElementById("registration-destination");
-      const destLabel = document.getElementById("dest-label");
-      const btnExpress = document.getElementById("btn-express");
-      const btnIban = document.getElementById("btn-iban");
-      const btnBack = document.getElementById("btn-back");
-      const successModal = document.getElementById("success-modal");
+      var method = "express";
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem("avaliador_cadastro") || "null"); } catch (e) {}
 
-      let selectedMethod = state.user.method === "iban" ? "iban" : "express";
+      var elTitle = document.getElementById("page-title");
+      var elErr = document.getElementById("error-box");
+      var elFormContact = document.getElementById("form-contact");
+      var elStepMethod = document.getElementById("step-method");
+      var elName = document.getElementById("registration-name");
+      var elPhone = document.getElementById("registration-phone");
+      var elHolder = document.getElementById("registration-holder");
+      var elDest = document.getElementById("registration-destination");
+      var elDestLabel = document.getElementById("dest-label");
+      var elBtnExpress = document.getElementById("btn-express");
+      var elBtnIban = document.getElementById("btn-iban");
+      var elFormMethod = document.getElementById("form-method");
+      var elBtnBack = document.getElementById("btn-back");
+      var elModal = document.getElementById("success-modal");
 
-      if (state.user.name) nameInput.value = state.user.name;
-      if (state.user.phone) phoneInput.value = state.user.phone;
+      if (saved) {
+        if (saved.name) elName.value = saved.name;
+        if (saved.phone) elPhone.value = saved.phone;
+        if (saved.holder) elHolder.value = saved.holder;
+        if (saved.method === "iban") setMethod("iban");
+        if (saved.destination) elDest.value = saved.destination;
+      }
 
       function showError(msg) {
-        errorBox.textContent = msg;
-        errorBox.classList.add("is-show");
+        elErr.textContent = msg;
+        elErr.classList.add("is-show");
       }
 
       function clearError() {
-        errorBox.textContent = "";
-        errorBox.classList.remove("is-show");
+        elErr.textContent = "";
+        elErr.classList.remove("is-show");
       }
 
-      function setMethod(method) {
-        selectedMethod = method;
-        clearError();
-        if (method === "express") {
-          btnExpress.classList.add("is-active");
-          btnIban.classList.remove("is-active");
-          destLabel.textContent = "NÚMERO MULTICAIXA EXPRESS";
-          destInput.type = "tel";
-          destInput.placeholder = "900 000 000";
-          if (!destInput.value || destInput.value.startsWith("AO06")) {
-            destInput.value = phoneInput.value.trim();
-          }
+      function setMethod(next) {
+        method = next;
+        elBtnExpress.classList.toggle("is-active", next === "express");
+        elBtnIban.classList.toggle("is-active", next === "iban");
+        if (next === "express") {
+          elDestLabel.textContent = "NÚMERO MULTICAIXA EXPRESS";
+          elDest.type = "tel";
+          elDest.placeholder = "900 000 000";
+          elDest.value = elPhone.value.trim();
         } else {
-          btnIban.classList.add("is-active");
-          btnExpress.classList.remove("is-active");
-          destLabel.textContent = "IBAN";
-          destInput.type = "text";
-          destInput.placeholder = "AO06…";
-          if (destInput.value === phoneInput.value.trim()) {
-            destInput.value = "";
-          }
+          elDestLabel.textContent = "IBAN";
+          elDest.type = "text";
+          elDest.placeholder = "AO06…";
+          elDest.value = "";
         }
       }
 
-      formContact.addEventListener("submit", function (event) {
-        event.preventDefault();
+      elBtnExpress.addEventListener("click", function () { setMethod("express"); });
+      elBtnIban.addEventListener("click", function () { setMethod("iban"); });
+
+      elFormContact.addEventListener("submit", function (e) {
+        e.preventDefault();
         clearError();
-        const name = nameInput.value.trim();
-        const phone = phoneInput.value.trim();
+        var name = elName.value.trim();
+        var phone = elPhone.value.trim();
+        if (name.length < 2) { showError("Indique o seu nome."); return; }
+        if (phone.replace(/\D/g, "").length < 6) { showError("Indique um número de telefone válido."); return; }
 
-        if (!name) {
-          showError("Indique o seu nome.");
-          nameInput.focus();
-          return;
-        }
-        if (phone.replace(/\D/g, "").length < 6) {
-          showError("Indique um número de telefone válido.");
-          phoneInput.focus();
-          return;
-        }
+        if (!elHolder.value.trim()) elHolder.value = name;
+        if (method === "express" && !elDest.value.trim()) elDest.value = phone;
 
-        state.user.name = name;
-        state.user.phone = phone;
-        AvaliadorApp.saveState(state);
-
-        pageTitle.textContent = "Método de retirada";
-        formContact.classList.add("hidden");
-        stepMethod.classList.remove("hidden");
-
-        holderInput.value = state.user.holder || name;
-        if (state.user.destination) {
-          destInput.value = state.user.destination;
-        }
-        setMethod(selectedMethod);
+        elFormContact.classList.add("hidden");
+        elStepMethod.classList.remove("hidden");
+        elTitle.textContent = "Método de retirada";
       });
 
-      btnExpress.addEventListener("click", function () {
-        setMethod("express");
-      });
-
-      btnIban.addEventListener("click", function () {
-        setMethod("iban");
-      });
-
-      btnBack.addEventListener("click", function () {
+      elBtnBack.addEventListener("click", function () {
         clearError();
-        pageTitle.textContent = "Cadastre os seus dados";
-        stepMethod.classList.add("hidden");
-        formContact.classList.remove("hidden");
+        elStepMethod.classList.add("hidden");
+        elFormContact.classList.remove("hidden");
+        elTitle.textContent = "Cadastre os seus dados";
       });
 
-      formMethod.addEventListener("submit", function (event) {
-        event.preventDefault();
+      elFormMethod.addEventListener("submit", function (e) {
+        e.preventDefault();
         clearError();
-        const holder = holderInput.value.trim();
-        const destination = destInput.value.trim();
+        var holder = elHolder.value.trim();
+        var dest = elDest.value.trim();
+        if (holder.length < 3) { showError("Indique o nome do titular."); return; }
+        if (dest.length < 6) { showError("Indique os dados de retirada válidos."); return; }
 
-        if (!holder) {
-          showError("Indique o nome do titular.");
-          holderInput.focus();
-          return;
-        }
-        if (!destination || destination.length < 6) {
-          showError(
-            selectedMethod === "express"
-              ? "Indique o número Multicaixa Express."
-              : "Indique um IBAN válido."
-          );
-          destInput.focus();
-          return;
-        }
+        try {
+          localStorage.setItem("avaliador_cadastro", JSON.stringify({
+            name: elName.value.trim(),
+            phone: elPhone.value.trim(),
+            method: method,
+            holder: holder,
+            destination: dest
+          }));
+        } catch (err) {}
 
-        state.user.method = selectedMethod;
-        state.user.holder = holder;
-        state.user.destination = destination;
-        AvaliadorApp.saveState(state);
-
-        successModal.classList.add("is-open");
+        elModal.classList.add("is-open");
         window.setTimeout(function () {
           window.location.href = "../avaliar/index.html";
-        }, 1400);
+        }, 700);
       });
     })();
   </script>
