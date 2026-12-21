@@ -80,21 +80,11 @@
           </span>
         </div>
 
-        <vturb-smartplayer id="vid-6b247e6c997d30d7beba5059" style="display:block;margin:0 auto;width:100%;max-width:400px;">
-          <div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.77777777777777% 0 0;z-index:0;background-color:black;"></div>
+        <vturb-smartplayer id="vid-6b28ea32a1707d5f7da52096" style="display:block;margin:0 auto;width:100%;max-width:400px;">
+          <div class="vturb-player-placeholder" style="position:relative;width:100%;padding:178.21782178217822% 0 0;z-index:0;background-color:black;"></div>
         </vturb-smartplayer>
 
         <div id="floats-layer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:20;"></div>
-      </div>
-
-      <!-- Botão com delay de 5m50s -->
-      <div id="cta-container" style="display:none;padding:12px 14px 4px;">
-        <a
-          href="https://avaliador-angola.vercel.app/"
-          class="inline-flex h-14 w-full items-center justify-center rounded-lg bg-success text-lg font-bold text-primary-foreground hover:bg-success/90"
-        >
-          Levantar agora
-        </a>
       </div>
 
       <!-- Contadores -->
@@ -150,7 +140,7 @@
   <script>
     (function () {
       var s = document.createElement("script");
-      s.src = "https://scripts.converteai.net/c5624244-9746-4a93-b4ba-e3267a6a3d20/players/6b247e6c997d30d7beba5059/v4/player.js";
+      s.src = "https://scripts.converteai.net/fcd1c0bb-268d-4bc4-835f-f2055f42c7a8/players/6b28ea32a1707d5f7da52096/v4/player.js";
       s.async = true;
       document.head.appendChild(s);
 
@@ -225,11 +215,6 @@
       window.setInterval(function () {
         spawnFloat(types[Math.floor(Math.random() * types.length)], 10 + Math.floor(Math.random() * 26));
       }, 1300);
-
-      // Delay de 5 minutos e 50 segundos (350.000 ms) a partir da chegada na página
-      window.setTimeout(function () {
-        document.getElementById("cta-container").style.display = "block";
-      }, 350000);
 
       var btnLike = document.getElementById("btn-like");
       btnLike.addEventListener("click", function () {
