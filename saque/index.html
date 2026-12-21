@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saque — Avaliador de Marcas</title>
+  <meta name="description" content="Consulte o seu saldo acumulado e acompanhe o progresso das avaliações.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="saque-main">
+    <section class="saque-section">
+      <h1 class="saque-heading">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+          <path d="M5.8 11.3 2 22l10.7-3.79"></path>
+          <path d="M4 3h.01"></path>
+          <path d="M22 8h.01"></path>
+          <path d="M15 2h.01"></path>
+          <path d="M22 20h.01"></path>
+          <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path>
+          <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17"></path>
+          <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"></path>
+          <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path>
+        </svg>
+        <span id="heading-text">AVALIAÇÕES DE MARCAS</span>
+      </h1>
+
+      <div class="saque-balance-card">
+        <p id="saldo-label" style="font-size:0.75rem;font-weight:900;">SALDO</p>
+        <p id="saldo-value" class="saque-amount tabular-nums">0 Kz</p>
+        <p id="saldo-desc" class="saque-desc">Você avaliou 0 de 11 marcas.</p>
+
+        <a id="btn-continuar" href="../avaliar/index.html" class="btn-secondary-xl">
+          CONTINUAR AVALIAÇÕES
+        </a>
+
+        <button id="btn-withdraw" type="button" class="btn-secondary-xl hidden">
+          REALIZAR SAQUE
+        </button>
+      </div>
+
+      <p id="summary-text" class="saque-summary-card">
+        0 de 11 marcas avaliadas. Saldo total: 0 Kz
+      </p>
+
+      <div style="display:flex;justify-content:center;gap:1rem;padding-top:0.5rem;">
+        <a href="../video/index.html" style="font-size:0.8125rem;font-weight:700;color:var(--primary);text-decoration:underline;">
+          Ver tutorial em vídeo
+        </a>
+        <button id="btn-reset" type="button" style="border:none;background:none;font-size:0.8125rem;font-weight:700;color:var(--muted-foreground);cursor:pointer;text-decoration:underline;">
+          Reiniciar avaliações
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Withdrawal Summary Modal -->
+  <div id="withdraw-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="withdraw-title">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:center;margin-bottom:0.75rem;color:var(--primary);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+      </div>
+      <h2 id="withdraw-title" style="font-size:1.25rem;font-weight:900;">Resumo do Levantamento</h2>
+      <p id="withdraw-details" style="margin-top:0.75rem;font-size:0.875rem;color:var(--muted-foreground);line-height:1.5;"></p>
+      <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:0.5rem;">
+        <a href="../video/index.html" class="btn-primary-rect">ASSISTIR PASSO A PASSO</a>
+        <button id="btn-close-modal" type="button" class="btn-ghost">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script>
+    (function () {
+      const state = AvaliadorApp.getState();
+      const totalBrands = AvaliadorApp.BRANDS.length;
+      const doneCount = state.completedIds.length;
+      const formattedBalance = AvaliadorApp.formatKz(state.balance);
+
+      const saldoValueEl = document.getElementById("saldo-value");
+      const saldoDescEl = document.getElementById("saldo-desc");
+      const summaryTextEl = document.getElementById("summary-text");
+      const btnContinuar = document.getElementById("btn-continuar");
+      const btnWithdraw = document.getElementById("btn-withdraw");
+      const btnReset = document.getElementById("btn-reset");
+      const withdrawModal = document.getElementById("withdraw-modal");
+      const withdrawDetails = document.getElementById("withdraw-details");
+      const btnCloseModal = document.getElementById("btn-close-modal");
+
+      saldoValueEl.textContent = formattedBalance;
+      saldoDescEl.textContent = "Você avaliou " + doneCount + " de " + totalBrands + " marcas.";
+      summaryTextEl.textContent = doneCount + " de " + totalBrands + " marcas avaliadas. Saldo total: " + formattedBalance;
+
+      if (doneCount >= totalBrands) {
+        btnContinuar.classList.add("hidden");
+        btnWithdraw.classList.remove("hidden");
+      }
+
+      btnWithdraw.addEventListener("click", function () {
+        const methodLabel = state.user.method === "iban" ? "IBAN" : "Multicaixa Express";
+        const holder = state.user.holder || state.user.name || "Titular não definido";
+        const dest = state.user.destination || state.user.phone || "Não informado";
+        withdrawDetails.innerHTML =
+          "Saldo disponível: <strong>" + formattedBalance + "</strong><br>" +
+          "Método: <strong>" + methodLabel + "</strong><br>" +
+          "Titular: <strong>" + holder + "</strong><br>" +
+          "Destino: <strong>" + dest + "</strong>";
+        withdrawModal.classList.add("is-open");
+      });
+
+      btnCloseModal.addEventListener("click", function () {
+        withdrawModal.classList.remove("is-open");
+      });
+
+      btnReset.addEventListener("click", function () {
+        AvaliadorApp.resetState();
+        window.location.href = "../avaliar/index.html";
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parabéns — Avaliador de Marcas</title>
+  <meta name="description" content="Parabéns pelas suas avaliações! Veja como realizar o seu primeiro saque.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="parabens-main">
+    <a href="../saque/index.html" aria-label="Fechar" class="close-corner">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </a>
+
+    <div class="burst-badge-wrap">
+      <span aria-hidden="true" class="burst-pill" style="left:-3.5rem;top:0.5rem;transform:rotate(-30deg);"></span>
+      <span aria-hidden="true" class="burst-pill" style="left:-4rem;top:2.5rem;"></span>
+      <span aria-hidden="true" class="burst-pill" style="left:-3.5rem;top:4.5rem;transform:rotate(30deg);"></span>
+      <span aria-hidden="true" class="burst-pill" style="right:-3.5rem;top:0.5rem;transform:rotate(30deg);"></span>
+      <span aria-hidden="true" class="burst-pill" style="right:-4rem;top:2.5rem;"></span>
+      <span aria-hidden="true" class="burst-pill" style="right:-3.5rem;top:4.5rem;transform:rotate(-30deg);"></span>
+
+      <svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 24 24" fill="currentColor" stroke="var(--background)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
+        <path d="m9 12 2 2 4-4"></path>
+      </svg>
+    </div>
+
+    <h1 class="parabens-heading">parabéns!</h1>
+
+    <p class="parabens-copy">
+      Seu cadastro foi realizado e você acaba de ganhar
+      <strong id="parabens-amount" class="tabular-nums" style="font-weight:900;">150.000 Kz</strong>
+    </p>
+
+    <p class="parabens-copy">
+      Assista um curto vídeo com um passo a passo explicativo para você aprender a realizar o seu primeiro
+      <strong style="font-weight:900;">SAQUE</strong>.
+    </p>
+
+    <a href="../video/index.html" class="parabens-cta">
+      Assistir Vídeo
+    </a>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    (function () {
+      const state = AvaliadorApp.getState();
+      const amountEl = document.getElementById("parabens-amount");
+      const displayAmount = state.balance > 0 ? state.balance : AvaliadorApp.TARGET_GOAL;
+      amountEl.textContent = AvaliadorApp.formatKz(displayAmount);
+    })();
+  </script>
+</body>
+</html>

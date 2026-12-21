@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avaliador de Marcas — avalie produtos</title>
+  <meta name="description" content="Avalie marcas conhecidas, dê a sua sugestão e ganhe uma recompensa por isso.">
+  <meta property="og:title" content="Avaliador de Marcas">
+  <meta property="og:description" content="Avalie marcas conhecidas e ganhe uma recompensa por isso.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero-copy-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 0.25rem;
+      text-align: center;
+      order: -1;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      margin-bottom: 0.375rem;
+      font-size: 0.8125rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .hero-headline {
+      font-size: 1.875rem;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--foreground);
+    }
+
+    .hero-subcopy {
+      margin-top: 0.5rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--muted-foreground);
+    }
+
+    .hero-desktop-logo {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .landing-hero-wrap {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .hero-copy-overlay {
+        order: 0;
+        max-width: 27rem;
+        margin: 0;
+        margin-left: max(2rem, 4.5vw);
+        padding: 1.75rem;
+        text-align: left;
+        border-radius: 1.5rem;
+        background: oklch(98.5% 0.01 300 / 0.9);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 18px 42px -18px oklch(45% 0.25 295 / 0.24);
+      }
+
+      .hero-desktop-logo {
+        display: block;
+        height: 2.5rem;
+        width: auto;
+        margin-bottom: 1rem;
+      }
+
+      .hero-headline {
+        font-size: 2.375rem;
+      }
+
+      .hero-subcopy {
+        font-size: 1.0625rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="landing-main">
+    <div class="landing-mobile-logo">
+      <img src="assets/logo-avaliador.svg" alt="Avaliador Premiado">
+    </div>
+
+    <div class="landing-hero-wrap">
+      <img
+        src="assets/hero-avaliador.jpg"
+        alt="Avaliador de Marcas — avalie marcas conhecidas e ganhe uma recompensa"
+        class="landing-hero-img"
+      >
+      <div class="hero-copy-overlay">
+        <img src="assets/logo-avaliador.svg" alt="Avaliador Premiado" class="hero-desktop-logo">
+        <span class="hero-kicker">Programa de Opinião 2027</span>
+        <h1 class="hero-headline">Avaliador de Marcas</h1>
+        <p class="hero-subcopy">
+          Avalie marcas conhecidas, dê a sua sugestão de melhoria e ganhe até
+          <strong>150.000 Kz</strong> em recompensas.
+        </p>
+      </div>
+    </div>
+
+    <div class="landing-cta-wrap">
+      <div class="landing-cta-inner">
+        <a id="start-cta" class="cta-pill" href="cadastro/index.html">
+          COMEÇAR AGORA
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const link = document.getElementById("start-cta");
+      if (window.location.search && link) {
+        link.href = "cadastro/index.html" + window.location.search;
+      }
+    })();
+  </script>
+</body>
+</html>

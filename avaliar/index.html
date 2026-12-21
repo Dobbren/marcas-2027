@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliar Marcas — Avaliador de Marcas</title>
+  <meta name="description" content="Avalie marcas conhecidas e acumule saldo em Kwanzas a cada resposta.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="quiz-shell">
+    <header class="quiz-header">
+      <a href="../index.html" aria-label="Início">
+        <img src="../assets/logo-avaliador.svg" alt="Avaliador Premiado" class="quiz-logo">
+      </a>
+      <a href="../saque/index.html" class="balance-pill" aria-label="Ver saldo e saque">
+        <span class="balance-label">Saldo</span>
+        <span id="balance-value" class="balance-amount tabular-nums">0 Kz</span>
+      </a>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-label">Avaliação 1/11</span>
+        <span id="progress-max" class="progress-target">Meta: 150.000 Kz</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <section class="quiz-card">
+      <div class="quiz-card-tag">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+        <span>Perguntas</span>
+      </div>
+
+      <div class="product-stage">
+        <img id="product-image" src="../assets/products/voss-water.jpg" alt="VOSS Água Mineral Sparkling VOSS" class="product-img">
+      </div>
+
+      <div class="product-meta">
+        <div id="product-brand" class="product-brand">VOSS · Bebidas</div>
+        <div id="product-name" class="product-name">Água Mineral Sparkling VOSS</div>
+      </div>
+
+      <div class="questions-stack">
+        <div>
+          <h2 class="question-title">Qual é a sua avaliação geral sobre este produto?</h2>
+          <div id="rating-group" class="rating-grid">
+            <button type="button" class="rate-btn bg-rate-1" data-value="1" data-label="Muito fraco" title="Muito fraco" aria-label="Muito fraco">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M16 16s-1.5-2-4-2-4 2-4 2"></path>
+                <path d="M7.5 8 10 9"></path>
+                <path d="m14 9 2.5-1"></path>
+                <path d="M9 10h.01"></path>
+                <path d="M15 10h.01"></path>
+              </svg>
+            </button>
+            <button type="button" class="rate-btn bg-rate-2" data-value="2" data-label="Fraco" title="Fraco" aria-label="Fraco">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M16 16s-1.5-2-4-2-4 2-4 2"></path>
+                <line x1="9" x2="9.01" y1="9" y2="9"></line>
+                <line x1="15" x2="15.01" y1="9" y2="9"></line>
+              </svg>
+            </button>
+            <button type="button" class="rate-btn bg-rate-3" data-value="3" data-label="Razoável" title="Razoável" aria-label="Razoável">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="8" x2="16" y1="15" y2="15"></line>
+                <line x1="9" x2="9.01" y1="9" y2="9"></line>
+                <line x1="15" x2="15.01" y1="9" y2="9"></line>
+              </svg>
+            </button>
+            <button type="button" class="rate-btn bg-rate-4" data-value="4" data-label="Bom" title="Bom" aria-label="Bom">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                <line x1="9" x2="9.01" y1="9" y2="9"></line>
+                <line x1="15" x2="15.01" y1="9" y2="9"></line>
+              </svg>
+            </button>
+            <button type="button" class="rate-btn bg-rate-5" data-value="5" data-label="Excelente" title="Excelente" aria-label="Excelente">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z"></path>
+                <line x1="9" x2="9.01" y1="9" y2="9"></line>
+                <line x1="15" x2="15.01" y1="9" y2="9"></line>
+              </svg>
+            </button>
+          </div>
+          <p id="rating-text" class="rating-caption"></p>
+        </div>
+
+        <div>
+          <h2 id="pref-label" class="question-title">O que mais chama a sua atenção nesta garrafa VOSS?</h2>
+          <div id="pref-group" class="options-grid"></div>
+        </div>
+
+        <div>
+          <h2 class="question-title">Você recomendaria esta marca a um amigo ou familiar?</h2>
+          <div id="rec-group" class="options-grid">
+            <button type="button" class="opt-btn" data-value="Sim, recomendo">Sim, recomendo</button>
+            <button type="button" class="opt-btn" data-value="Não recomendo">Não recomendo</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button id="submit-btn" type="button" disabled class="submit-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
+            <path d="m21.854 2.147-10.94 10.939"></path>
+          </svg>
+          <span>Enviar respostas</span>
+        </button>
+        <p id="helper-text" class="helper-text">
+          Responda a todas as perguntas para enviar.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reward Modal -->
+  <div id="reward-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reward-title">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:center;margin-bottom:0.75rem;color:var(--teal);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="currentColor" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+      </div>
+      <h2 id="reward-title" style="font-size:1.5rem;font-weight:900;color:var(--foreground);">Parabéns!</h2>
+      <p style="margin-top:0.25rem;font-size:0.9375rem;color:var(--muted-foreground);">Você ganhou</p>
+      <p id="reward-earned" class="tabular-nums" style="margin-top:0.5rem;font-size:2rem;font-weight:900;color:var(--primary);">+5.000 Kz</p>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script>
+    (function () {
+      const brands = AvaliadorApp.BRANDS;
+      const state = AvaliadorApp.getState();
+
+      if (state.completedIds.length >= brands.length) {
+        window.location.replace("../parabens/index.html");
+        return;
+      }
+
+      let currentIndex = state.completedIds.length;
+      let selectedRating = null;
+      let selectedPref = null;
+      let selectedRec = null;
+
+      const balanceValueEl = document.getElementById("balance-value");
+      const progressLabelEl = document.getElementById("progress-label");
+      const progressBarEl = document.getElementById("progress-bar");
+      const productImageEl = document.getElementById("product-image");
+      const productBrandEl = document.getElementById("product-brand");
+      const productNameEl = document.getElementById("product-name");
+      const prefLabelEl = document.getElementById("pref-label");
+      const prefGroupEl = document.getElementById("pref-group");
+      const ratingButtons = Array.from(document.querySelectorAll("#rating-group .rate-btn"));
+      const ratingTextEl = document.getElementById("rating-text");
+      const recButtons = Array.from(document.querySelectorAll("#rec-group .opt-btn"));
+      const submitBtn = document.getElementById("submit-btn");
+      const helperTextEl = document.getElementById("helper-text");
+      const rewardModal = document.getElementById("reward-modal");
+      const rewardEarnedEl = document.getElementById("reward-earned");
+
+      function updateSubmitState() {
+        const ready = Boolean(selectedRating && selectedPref && selectedRec);
+        submitBtn.disabled = !ready;
+        helperTextEl.style.display = ready ? "none" : "block";
+      }
+
+      function renderItem() {
+        const item = brands[currentIndex];
+        selectedRating = null;
+        selectedPref = null;
+        selectedRec = null;
+
+        balanceValueEl.textContent = AvaliadorApp.formatKz(state.balance);
+        progressLabelEl.textContent = "Avaliação " + (currentIndex + 1) + "/" + brands.length;
+        progressBarEl.style.width = Math.round((currentIndex / brands.length) * 100) + "%";
+
+        productImageEl.src = item.image;
+        productImageEl.alt = item.brand + " " + item.name;
+        productBrandEl.textContent = item.brand + " · " + item.category;
+        productNameEl.textContent = item.name;
+        prefLabelEl.textContent = item.question;
+
+        ratingButtons.forEach(function (btn) {
+          btn.classList.remove("is-selected", "is-dimmed");
+        });
+        ratingTextEl.textContent = "";
+
+        prefGroupEl.innerHTML = "";
+        item.options.forEach(function (optLabel) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = optLabel;
+          btn.addEventListener("click", function () {
+            selectedPref = optLabel;
+            Array.from(prefGroupEl.children).forEach(function (sibling) {
+              sibling.classList.toggle("is-selected", sibling === btn);
+            });
+            updateSubmitState();
+          });
+          prefGroupEl.appendChild(btn);
+        });
+
+        recButtons.forEach(function (btn) {
+          btn.classList.remove("is-selected");
+        });
+
+        updateSubmitState();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      ratingButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectedRating = Number(btn.getAttribute("data-value"));
+          ratingTextEl.textContent = btn.getAttribute("data-label") || "";
+          ratingButtons.forEach(function (other) {
+            const isActive = other === btn;
+            other.classList.toggle("is-selected", isActive);
+            other.classList.toggle("is-dimmed", !isActive);
+          });
+          updateSubmitState();
+        });
+      });
+
+      recButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectedRec = btn.getAttribute("data-value");
+          recButtons.forEach(function (other) {
+            other.classList.toggle("is-selected", other === btn);
+          });
+          updateSubmitState();
+        });
+      });
+
+      submitBtn.addEventListener("click", function () {
+        if (!selectedRating || !selectedPref || !selectedRec) return;
+        const item = brands[currentIndex];
+        submitBtn.disabled = true;
+
+        if (!state.completedIds.includes(item.id)) {
+          state.completedIds.push(item.id);
+          state.balance += item.reward;
+          state.responses[item.id] = {
+            rating: selectedRating,
+            preference: selectedPref,
+            recommend: selectedRec
+          };
+          AvaliadorApp.saveState(state);
+        }
+
+        balanceValueEl.textContent = AvaliadorApp.formatKz(state.balance);
+        progressBarEl.style.width = Math.round((state.completedIds.length / brands.length) * 100) + "%";
+        rewardEarnedEl.textContent = "+" + AvaliadorApp.formatKz(item.reward);
+        rewardModal.classList.add("is-open");
+
+        window.setTimeout(function () {
+          rewardModal.classList.remove("is-open");
+          if (state.completedIds.length >= brands.length) {
+            window.location.href = "../parabens/index.html";
+          } else {
+            currentIndex = state.completedIds.length;
+            renderItem();
+          }
+        }, 1200);
+      });
+
+      renderItem();
+    })();
+  </script>
+</body>
+</html>
